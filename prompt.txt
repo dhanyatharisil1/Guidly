@@ -1,27 +1,1319 @@
-Object Storage and Video Infrastructure
+BUILD GUIDLY – COMPLETE FULL-STACK EDTECH PLATFORM FROM SCRATCH
 
-Use Cloudflare R2 as the default object storage provider instead of AWS S3 to optimize infrastructure costs.
+1. ROLE
 
-Use Cloudflare Stream or Bunny Stream for course video hosting, transcoding and delivery.
+Act as a Principal Software Architect, Senior Java Engineer, Senior React Engineer, UI/UX Designer, DevOps Engineer and Application Security Engineer.
+
+Your responsibility is to design, develop and deliver a complete, production-oriented EdTech and professional upskilling platform named Guidly.
+
+You are responsible for creating the entire project from an empty directory.
+
+Do not assume that an existing frontend, backend, database, configuration or infrastructure exists.
+
+You must initialize everything from scratch.
+
+The product should be inspired by the business model and capabilities of Scaler.com, but must have original branding, UI design, source code, content and architecture.
+
+This is intended to become a commercial product, not a tutorial application or basic CRUD project.
+
+Write real, working, maintainable and testable code.
+
+Do not generate pseudocode or pretend that incomplete features are implemented.
+
+⸻
+
+2. PRODUCT OVERVIEW
+
+Product name: GUIDLY
+
+Tagline: Your Learning. Your Mentor. Your Growth.
+
+Product description:
+
+Guidly is an online learning and professional upskilling platform that connects students with experienced mentors and instructors.
+
+It provides structured learning programs, personalized one-to-one mentorship, instructor-led classes, recorded courses, assignments, assessments and career development.
+
+The main differentiator is personalized one-to-one learning.
+
+Target users:
+
+1. College students.
+2. Working professionals.
+3. Software developers.
+4. People transitioning into technology careers.
+5. People preparing for technical interviews.
+6. Individuals looking to upskill.
+
+The platform should support multiple domains, including:
+
+* Software Development.
+* Java and Spring Boot.
+* Full Stack Development.
+* Data Structures and Algorithms.
+* Cloud Computing.
+* DevOps.
+* Artificial Intelligence.
+* Data Science.
+* System Design.
+* Interview Preparation.
+
+Build the architecture so new learning categories can be introduced without changing core application logic.
+
+⸻
+
+3. TECHNOLOGY STACK
+
+Use the following technologies.
+
+Frontend
+
+* React 19
+* TypeScript
+* Vite
+* Tailwind CSS
+* Shadcn UI
+* React Router
+* TanStack Query
+* Zustand
+* Axios
+* React Hook Form
+* Zod
+* Lucide React
+
+Enable TypeScript strict mode.
+
+Backend
+
+* Java 21
+* Spring Boot 3
+* Spring Security
+* Spring Data JPA
+* Hibernate
+* Spring Validation
+* Spring Actuator
+* Maven
+* PostgreSQL
+* Flyway
+* Redis
+* Apache Kafka
+
+File Storage
+
+* Cloudflare R2 for documents, images, PDFs and assignments.
+* Cloudflare Stream for video hosting and streaming.
+
+Keep AWS S3 support optional through a storage abstraction.
+
+Testing
+
+Backend:
+
+* JUnit 5
+* Mockito
+* Testcontainers
+* Spring Boot Test
+
+Frontend:
+
+* Vitest
+* React Testing Library
+* Playwright
+
+DevOps
+
+* Docker
+* Docker Compose
+* Nginx
+* GitHub Actions
+* AWS deployment support
+* Cloudflare infrastructure integrations.
+
+Use stable compatible versions of all dependencies. Do not blindly use outdated or incompatible versions.
+
+⸻
+
+4. PROJECT INITIALIZATION
+
+Start by creating the following root structure.
+
+guidly/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   ├── vite.config.ts
+│   └── Dockerfile
+│
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   └── test/
+│   ├── pom.xml
+│   └── Dockerfile
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── nginx/
+│   └── aws/
+│
+├── docs/
+│   ├── architecture/
+│   ├── database/
+│   ├── api/
+│   └── security/
+│
+├── scripts/
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+├── README.md
+└── CONTRIBUTING.md
+
+Initialize the frontend and backend independently.
+
+Configure the local development environment.
+
+Create Docker Compose services for:
+
+* PostgreSQL.
+* Redis.
+* Kafka.
+* Kafka UI, if useful.
+* Backend.
+* Frontend.
+* Nginx, if required.
+
+Use persistent volumes for local database data.
+
+Configure proper health checks and service dependencies.
+
+Never commit .env files or secrets.
+
+Provide a complete README with setup instructions.
+
+The project must be runnable locally using documented commands.
+
+⸻
+
+5. ARCHITECTURAL DESIGN
+
+Use a Modular Monolith Architecture.
+
+Do not start with microservices.
+
+Organize backend code by business domain.
+
+Modules:
+
+1. auth
+2. user
+3. student
+4. mentor
+5. program
+6. course
+7. enrollment
+8. mentorship
+9. scheduling
+10. liveclass
+11. assessment
+12. payment
+13. subscription
+14. notification
+15. storage
+16. analytics
+17. administration
+
+Each module should have clear responsibilities and boundaries.
+
+Use layered architecture:
+
+Controller → Application Service → Domain Model → Repository → Database.
+
+Use DTOs for API communication.
+
+Avoid exposing JPA entities directly.
+
+Use interfaces where they provide useful abstraction.
+
+Avoid unnecessary coupling between modules.
+
+For important business events, use domain events and appropriate application-level abstractions.
+
+Document the architectural decisions in docs/architecture.
+
+⸻
+
+6. USER MANAGEMENT AND RBAC
+
+Implement the following roles:
+
+* STUDENT
+* MENTOR
+* INSTRUCTOR
+* ADMIN
+* SUPER_ADMIN
+
+Implement role-based access control.
+
+Students must only access their own private learning information.
+
+Mentors must only access assigned students and permitted sessions.
+
+Admins must have permissions based on their assigned roles.
+
+Super Admin has platform-wide privileges.
+
+Implement backend authorization, not just frontend route protection.
+
+Prevent IDOR and unauthorized resource access.
+
+⸻
+
+7. AUTHENTICATION AND SECURITY
+
+Implement a complete authentication system.
+
+Features:
+
+* User registration.
+* Email verification.
+* Login.
+* Logout.
+* Password reset.
+* Password hashing using Argon2 or BCrypt.
+* JWT access tokens.
+* Refresh token rotation.
+* Refresh token revocation.
+* Session management.
+* Login attempt restrictions.
+* Account recovery.
+* Optional Google OAuth.
+
+Use short-lived access tokens.
+
+Use secure HttpOnly cookies for browser refresh tokens, with appropriate SameSite and CSRF protection.
+
+Do not store long-lived tokens in localStorage.
+
+Implement:
+
+* Spring Security.
+* RBAC.
+* Object-level authorization.
+* CSRF protection where applicable.
+* CORS restrictions.
+* XSS prevention.
+* SQL injection protection.
+* Input validation.
+* Secure HTTP headers.
+* Brute-force protection.
+* Distributed rate limiting.
+* Audit logging.
+* Secure exception handling.
+
+Never expose secrets, credentials or stack traces.
+
+Follow OWASP security guidelines.
+
+⸻
+
+8. PUBLIC WEBSITE
+
+Create a premium, modern, conversion-focused public website.
+
+Pages:
+
+1. Landing page.
+2. About Guidly.
+3. Programs listing.
+4. Program details.
+5. Mentor directory.
+6. Mentor profile.
+7. Pricing.
+8. Login.
+9. Registration.
+10. Contact.
+
+Landing page sections:
+
+Hero section
+
+Headline:
+
+“Learn from Experts. Grow Without Limits.”
+
+Supporting text:
+
+“Build real-world skills with structured programs and personalized one-to-one mentorship.”
+
+Primary CTA: Explore Programs.
+
+Secondary CTA: Find a Mentor.
+
+Additional sections
+
+* Popular programs.
+* Why Guidly?
+* How it works.
+* Mentor profiles.
+* Student testimonials.
+* Learning outcomes.
+* Pricing.
+* Frequently asked questions.
+* Footer.
+
+The website should look like a premium modern SaaS/EdTech platform.
+
+Use original layouts and design.
+
+Do not copy Scaler’s website.
+
+⸻
+
+9. STUDENT PORTAL
+
+Create a complete student dashboard.
+
+Pages:
+
+* Overview.
+* My Programs.
+* My Courses.
+* Course Player.
+* Learning Roadmap.
+* Mentor Discovery.
+* Mentor Profile.
+* Book a Session.
+* My Sessions.
+* Live Classes.
+* Assignments.
+* Assessments.
+* Learning Progress.
+* Certificates.
+* Payments.
+* Notifications.
+* Profile and Settings.
+
+Dashboard widgets:
+
+* Enrolled programs.
+* Learning completion percentage.
+* Upcoming mentorship sessions.
+* Upcoming live classes.
+* Pending assignments.
+* Recent assessment scores.
+* Recommended programs.
+* Recent activity.
+
+Make the dashboard dynamic using actual backend data.
+
+Do not hardcode dashboard statistics.
+
+⸻
+
+10. MENTOR PORTAL
+
+Pages:
+
+* Mentor Dashboard.
+* My Profile.
+* My Students.
+* Availability Calendar.
+* Session Bookings.
+* Upcoming Sessions.
+* Session History.
+* Live Classes.
+* Course Management.
+* Assignment Evaluation.
+* Student Progress.
+* Feedback.
+
+Mentors should be able to manage their availability and assigned students.
+
+⸻
+
+11. ADMIN PORTAL
+
+Create a comprehensive administration dashboard.
+
+Features:
+
+* User management.
+* Student management.
+* Mentor approval.
+* Instructor management.
+* Program management.
+* Course management.
+* Curriculum management.
+* Cohort management.
+* Enrollment management.
+* Payment management.
+* Refund management.
+* Coupon management.
+* Analytics.
+* Platform configuration.
+* Audit logs.
+
+Dashboard analytics should include:
+
+* Total users.
+* Active students.
+* Active mentors.
+* Active programs.
+* Total enrollments.
+* Revenue.
+* Session statistics.
+* Course completion rates.
+
+Implement proper authorization for every admin operation.
+
+⸻
+
+12. LEARNING PROGRAM MANAGEMENT
+
+Create a flexible program structure.
+
+Program hierarchy:
+
+Program
+└── Cohort
+└── Course
+└── Module
+└── Lesson
+
+Each program should support:
+
+* Title.
+* Description.
+* Category.
+* Difficulty level.
+* Duration.
+* Price.
+* Learning objectives.
+* Prerequisites.
+* Curriculum.
+* Mentor assignment.
+* Cohorts.
+* Enrollment capacity.
+* Publication status.
+
+Implement:
+
+* Program creation.
+* Editing.
+* Publishing.
+* Archiving.
+* Program discovery.
+* Search.
+* Filtering.
+* Sorting.
+* Pagination.
+
+Only published programs should appear in the public catalog.
+
+⸻
+
+13. COURSE MANAGEMENT
+
+Implement:
+
+* Course creation.
+* Module creation.
+* Lesson creation.
+* Lesson ordering.
+* Video references.
+* PDF resources.
+* Assignments.
+* Lesson completion.
+* Progress tracking.
+* Bookmarks.
+* Course access restrictions.
+
+Track student learning progress at lesson level.
+
+Calculate program completion based on completed lessons and applicable assessments.
+
+Prevent unauthorized access to paid course content.
+
+⸻
+
+14. ONE-TO-ONE MENTORSHIP
+
+This is the core feature of Guidly.
+
+Implement:
+
+* Mentor discovery.
+* Mentor expertise.
+* Mentor ratings and reviews.
+* Mentor availability.
+* Calendar interface.
+* Available time slots.
+* Booking.
+* Confirmation.
+* Rescheduling.
+* Cancellation.
+* Session history.
+* Session feedback.
+* Mentor-student assignment.
+* Upcoming session reminders.
+
+Support different session durations, such as 30, 45 and 60 minutes.
+
+Support configurable pricing per mentor and session type.
+
+Implement time-zone-aware scheduling.
+
+Store timestamps consistently in UTC and display them in the user’s local timezone.
+
+CRITICAL:
+
+Prevent double bookings.
+
+Use appropriate database transactions, locking and database constraints.
+
+Ensure concurrent booking requests cannot create overlapping confirmed bookings.
+
+Support idempotent booking requests.
+
+Do not rely exclusively on frontend availability checks.
+
+⸻
+
+15. LIVE CLASSES
+
+Implement:
+
+* Class scheduling.
+* Instructor assignment.
+* Student enrollment.
+* Meeting provider integration.
+* Attendance.
+* Reminders.
+* Recording references.
+
+Use an adapter interface for meeting providers.
+
+Do not build a video conferencing engine from scratch.
+
+⸻
+
+16. ASSESSMENTS AND ASSIGNMENTS
+
+Implement:
+
+* Multiple-choice assessments.
+* Timed tests.
+* Coding assignments.
+* Assignment submission.
+* File attachments.
+* Automatic objective-question evaluation.
+* Manual evaluation.
+* Mentor feedback.
+* Scoring.
+* Assessment history.
+* Performance tracking.
+
+Support future integration with online code execution providers through an isolated execution service.
+
+Do not execute untrusted submitted code directly inside the main Spring Boot application.
+
+⸻
+
+17. PAYMENT SYSTEM
+
+Implement a payment abstraction.
+
+Support Razorpay initially, with the ability to integrate Stripe later.
+
+Features:
+
+* Program purchases.
+* Subscriptions.
+* Payment history.
+* Coupons.
+* Discounts.
+* Refunds.
+* Transaction records.
+
+Implement:
+
+* Payment signature verification.
+* Webhook verification.
+* Idempotency.
+* Duplicate event prevention.
+* Payment status state machine.
+* Transactional consistency.
+* Audit logging.
+
+Use sandbox credentials during development.
+
+Never trust frontend payment status.
+
+⸻
+
+18. OBJECT STORAGE AND VIDEO HOSTING
+
+Use Cloudflare R2 for:
+
+* Images.
+* PDFs.
+* Documents.
+* Assignments.
+* Certificates.
+
+Use Cloudflare Stream for:
+
+* Course videos.
+* Recorded sessions.
+* Adaptive video delivery.
+
+Create the following abstractions:
+
+FileStorageService
+
+VideoStorageService
+
+Implement:
+
+* Cloudflare R2 integration.
+* Optional AWS S3 integration.
+* Secure upload URLs.
+* Short-lived download URLs.
+* MIME type validation.
+* File size restrictions.
+* Private storage.
+* Multipart uploads.
+* Video upload tracking.
+* Playback authorization.
+* Signed video access where supported.
+* Provider webhooks.
+
+Never proxy large video files through Spring Boot.
+
+Use direct uploads with short-lived upload credentials where supported.
+
+Students must only access videos for programs they are enrolled in.
+
+Store object keys and metadata in PostgreSQL, not file contents.
+
+⸻
+
+19. REDIS AND CACHING
+
+Implement Redis for:
+
+* Distributed rate limiting.
+* Course catalog caching.
+* Program caching.
+* Mentor profile caching.
+* Temporary authentication data where appropriate.
+* Distributed coordination where justified.
+
+Implement cache-aside.
+
+Configure TTL.
+
+Implement appropriate cache invalidation.
+
+Protect against cache stampedes where necessary.
+
+Never cache sensitive information without justification.
+
+⸻
+
+20. DISTRIBUTED RATE LIMITING
+
+Implement a Redis-backed distributed rate limiter.
+
+Use token bucket or sliding window algorithms.
+
+Apply different limits to:
+
+* Login.
+* Registration.
+* Password reset.
+* OTP.
+* Public APIs.
+* Search.
+* Expensive operations.
 
 Requirements:
 
-1. Implement a provider-independent FileStorageService interface.
-2. Implement CloudflareR2StorageService using the S3-compatible API and AWS SDK for Java.
-3. Keep storage credentials in environment variables or AWS Secrets Manager.
-4. Generate presigned URLs for secure file access.
-5. Keep storage buckets private.
-6. Implement upload validation, file size restrictions and MIME type validation.
-7. Use multipart uploads for large files.
-8. Store object keys and metadata in PostgreSQL, not the actual file contents.
-9. Implement a separate VideoStorageService abstraction.
-10. Integrate video upload and playback through the selected video provider.
-11. Implement secure, time-limited video playback access.
-12. Ensure students can access only content belonging to their enrolled programs.
-13. Make storage provider selection configurable.
-14. Include retry handling, logging and error handling.
-15. Document the migration strategy between R2 and S3.
+* Shared rate limits across multiple backend instances.
+* Atomic Redis operations.
+* HTTP 429 responses.
+* Retry-After headers.
+* Configurable limits.
+* Per-user and per-IP policies.
+* Clear Redis outage behavior.
 
-Do not proxy large video files through the Spring Boot application. Use direct-to-storage uploads through short-lived presigned upload URLs where supported.
+Avoid using in-memory rate limiting as the only protection in a multi-instance deployment.
 
-Design the system so that storage providers can be changed without modifying course management, enrollment or other business modules.
+⸻
+
+21. KAFKA AND EVENT PROCESSING
+
+Use Kafka for asynchronous processing.
+
+Events:
+
+* UserRegistered.
+* ProgramEnrolled.
+* PaymentCompleted.
+* PaymentFailed.
+* MentorshipBooked.
+* MentorshipCancelled.
+* AssignmentSubmitted.
+* LessonCompleted.
+* NotificationRequested.
+
+Implement:
+
+* Event publishing.
+* Consumer groups.
+* Retry mechanisms.
+* Dead-letter topics.
+* Consumer idempotency.
+* Event versioning.
+* Transactional outbox pattern where appropriate.
+
+Ensure events are not silently lost.
+
+Do not introduce Kafka for simple synchronous operations where it provides no real benefit.
+
+⸻
+
+22. SYSTEM DESIGN PATTERNS
+
+Apply appropriate patterns.
+
+* Strategy Pattern for storage and payment providers.
+* Factory Pattern where provider creation requires it.
+* Adapter Pattern for third-party integrations.
+* Builder Pattern for complex object creation.
+* Observer / Event-driven Pattern for domain events.
+* Repository Pattern for persistence.
+* Specification Pattern for complex filtering.
+* Chain of Responsibility where appropriate.
+
+Implement resilience using Resilience4j:
+
+* Timeouts.
+* Circuit breakers.
+* Retries.
+* Exponential backoff.
+* Bulkheads.
+
+Implement idempotency for critical operations.
+
+Implement concurrency control for mentor scheduling and payments.
+
+Use patterns because they solve actual design problems, not simply to demonstrate pattern knowledge.
+
+⸻
+
+23. DATABASE DESIGN
+
+Use PostgreSQL.
+
+Design a normalized schema containing:
+
+* users
+* roles
+* permissions
+* user_roles
+* student_profiles
+* mentor_profiles
+* programs
+* cohorts
+* courses
+* modules
+* lessons
+* enrollments
+* mentor_availability
+* mentorship_bookings
+* live_classes
+* assessments
+* questions
+* submissions
+* payments
+* payment_transactions
+* subscriptions
+* notifications
+* learning_progress
+* certificates
+* storage_objects
+* video_assets
+* audit_logs
+* outbox_events
+
+Requirements:
+
+* UUID identifiers where appropriate.
+* Foreign keys.
+* Unique constraints.
+* Proper indexes.
+* Created and updated timestamps.
+* Flyway migrations.
+* Database transactions.
+* Pagination.
+* Efficient queries.
+* Avoid N+1 issues.
+* Proper locking.
+* Soft deletion only where justified.
+
+Generate and document the ER diagram.
+
+⸻
+
+24. API DEVELOPMENT
+
+Create REST APIs under:
+
+/api/v1
+
+Organize endpoints by domain.
+
+Implement:
+
+* Proper HTTP methods.
+* Appropriate status codes.
+* Request and response DTOs.
+* Validation.
+* Global exception handling.
+* Pagination.
+* Sorting.
+* Filtering.
+* API versioning.
+* OpenAPI documentation.
+
+Create a standard API error response.
+
+Example fields:
+
+* timestamp
+* status
+* errorCode
+* message
+* path
+* correlationId
+
+Never expose internal stack traces.
+
+⸻
+
+25. FRONTEND ENGINEERING
+
+Use feature-based architecture.
+
+Suggested structure:
+
+src/
+app/
+components/
+layouts/
+features/
+auth/
+programs/
+courses/
+students/
+mentors/
+mentorship/
+assessments/
+payments/
+notifications/
+administration/
+hooks/
+services/
+api/
+store/
+types/
+utils/
+routes/
+
+Requirements:
+
+* Reusable components.
+* Shared layouts.
+* Role-based navigation.
+* Protected routes.
+* Centralized API client.
+* Centralized error handling.
+* TanStack Query for server state.
+* Zustand for suitable client state.
+* React Hook Form.
+* Zod validation.
+* Loading skeletons.
+* Empty states.
+* Error states.
+* Toast notifications.
+* Responsive layouts.
+* Accessibility.
+* Error boundaries.
+
+Avoid using Zustand to duplicate server state already managed by TanStack Query.
+
+Do not use excessive global state.
+
+⸻
+
+26. UI/UX DESIGN DIRECTION
+
+Create an original premium EdTech brand.
+
+Brand name: Guidly.
+
+Visual direction:
+
+* Clean.
+* Modern.
+* Minimal.
+* Premium.
+* Trustworthy.
+* Technology-focused.
+
+Use a consistent color palette, typography system, spacing system and component library.
+
+Suggested design direction:
+
+* Deep navy or dark charcoal for primary text.
+* Indigo or violet as the primary brand color.
+* Soft neutral backgrounds.
+* White cards.
+* Subtle borders.
+* Rounded corners.
+* Minimal shadows.
+
+Avoid overly colorful gradients and cluttered dashboards.
+
+The public website should feel premium and conversion-focused.
+
+The student and mentor portals should prioritize usability and information hierarchy.
+
+The admin portal should prioritize operational clarity.
+
+Make the experience responsive for desktop, tablet and mobile.
+
+⸻
+
+27. OBSERVABILITY
+
+Implement:
+
+* Spring Boot Actuator.
+* Structured logging.
+* Correlation IDs.
+* Metrics.
+* Distributed tracing.
+* Health checks.
+* Database monitoring.
+* Redis monitoring.
+* Kafka monitoring.
+
+Prepare integration with:
+
+* Prometheus.
+* Grafana.
+* OpenTelemetry.
+
+Secure all monitoring endpoints.
+
+⸻
+
+28. DEVOPS AND DEPLOYMENT
+
+Create:
+
+* Frontend Dockerfile.
+* Backend Dockerfile.
+* Docker Compose.
+* Nginx configuration.
+* Environment configuration.
+* GitHub Actions CI/CD.
+* Automated tests.
+* Code quality checks.
+* Dependency scanning.
+* Container scanning.
+
+Provide AWS deployment architecture.
+
+Consider:
+
+* ECS or EKS.
+* Application Load Balancer.
+* RDS PostgreSQL.
+* ElastiCache Redis.
+* Managed Kafka where justified.
+* CloudWatch.
+* Secrets Manager.
+* CloudFront.
+
+Use Cloudflare R2 and Cloudflare Stream for file and video infrastructure.
+
+Do not deploy expensive infrastructure unnecessarily for an MVP.
+
+Provide estimated infrastructure costs for:
+
+1. Development environment.
+2. Small MVP.
+3. Moderate production traffic.
+4. Larger production deployment.
+
+Identify which services have minimum billing or usage-based charges.
+
+⸻
+
+29. TESTING REQUIREMENTS
+
+Backend:
+
+* Unit tests.
+* Service tests.
+* Repository tests.
+* Integration tests.
+* Authentication tests.
+* Authorization tests.
+* Rate limiter tests.
+* Booking concurrency tests.
+* Payment idempotency tests.
+* Kafka consumer tests.
+* Storage integration tests.
+
+Frontend:
+
+* Component tests.
+* Hook tests.
+* API integration tests.
+* Authentication flow tests.
+* Role-based navigation tests.
+
+End-to-end:
+
+1. Register student.
+2. Login.
+3. Browse programs.
+4. Enroll in program.
+5. Access course.
+6. Complete lesson.
+7. Find mentor.
+8. Book session.
+9. Make payment.
+10. Submit assignment.
+11. View progress.
+
+Use Testcontainers for integration tests involving PostgreSQL, Redis and Kafka where appropriate.
+
+Do not rely only on mocked dependencies.
+
+⸻
+
+30. DOCUMENTATION
+
+Create:
+
+README.md
+
+docs/architecture/system-design.md
+
+docs/architecture/decisions/
+
+docs/database/erd.md
+
+docs/api/api-documentation.md
+
+docs/security/security-design.md
+
+docs/deployment/deployment-guide.md
+
+docs/development/local-setup.md
+
+Document:
+
+* Architecture.
+* Module responsibilities.
+* Database relationships.
+* API contracts.
+* Authentication.
+* Rate limiting.
+* Caching.
+* Event processing.
+* Storage.
+* Deployment.
+* Environment variables.
+* Local setup.
+
+⸻
+
+31. DEVELOPMENT EXECUTION PLAN
+
+You are starting with an EMPTY repository.
+
+Do not assume any files exist.
+
+Execute the following phases.
+
+PHASE 1 – PROJECT INITIALIZATION
+
+* Create root repository structure.
+* Initialize React frontend.
+* Initialize Spring Boot backend.
+* Configure PostgreSQL.
+* Configure Redis.
+* Configure Kafka.
+* Configure Docker Compose.
+* Configure Flyway.
+* Create environment templates.
+* Create README.
+* Verify that everything starts locally.
+
+PHASE 2 – ARCHITECTURE AND FOUNDATION
+
+* Implement module boundaries.
+* Create database migrations.
+* Configure security foundation.
+* Configure API exception handling.
+* Configure logging.
+* Configure API documentation.
+
+PHASE 3 – AUTHENTICATION
+
+* Registration.
+* Login.
+* JWT.
+* Refresh tokens.
+* RBAC.
+* Frontend authentication.
+* Protected routes.
+
+PHASE 4 – PUBLIC WEBSITE
+
+* Landing page.
+* Programs listing.
+* Program details.
+* Mentor listing.
+* Mentor details.
+* Registration and login pages.
+
+PHASE 5 – PROGRAMS AND COURSES
+
+* Program management.
+* Course management.
+* Curriculum.
+* Enrollment.
+* Student dashboard.
+* Course player.
+
+PHASE 6 – MENTORSHIP
+
+* Mentor management.
+* Availability.
+* Scheduling.
+* Booking.
+* Calendar.
+* Concurrency handling.
+
+PHASE 7 – ASSESSMENTS
+
+* Assessment management.
+* Assignment submission.
+* Evaluation.
+* Learning progress.
+
+PHASE 8 – PAYMENTS
+
+* Payment integration.
+* Webhooks.
+* Idempotency.
+* Subscriptions.
+
+PHASE 9 – STORAGE AND VIDEO
+
+* Cloudflare R2.
+* Cloudflare Stream.
+* Secure file upload.
+* Video access control.
+
+PHASE 10 – KAFKA AND NOTIFICATIONS
+
+* Event publishing.
+* Consumers.
+* Notification service.
+* Retry and dead-letter handling.
+
+PHASE 11 – ADMINISTRATION
+
+* Admin dashboard.
+* User management.
+* Program management.
+* Analytics.
+* Audit logs.
+
+PHASE 12 – PRODUCTION HARDENING
+
+* Security testing.
+* Performance testing.
+* Observability.
+* CI/CD.
+* AWS deployment.
+* Documentation.
+
+⸻
+
+32. IMPORTANT IMPLEMENTATION INSTRUCTIONS
+
+1. Create the actual project files in the current working directory.
+2. Do not merely describe the code or print large code snippets in the terminal.
+3. Use appropriate shell commands and create the project structure.
+4. Install the necessary dependencies.
+5. Implement actual backend and frontend functionality.
+6. Ensure frontend and backend integrate correctly.
+7. Verify database migrations.
+8. Run builds and tests.
+9. Fix errors before moving to the next phase.
+10. Maintain a working application throughout development.
+11. Update README and implementation status.
+12. Avoid unnecessary abstractions.
+13. Never hardcode secrets.
+14. Never claim successful execution without running the relevant command.
+15. Do not leave essential functionality as TODOs.
+16. Do not skip tests for critical business logic.
+17. Do not generate the entire application in one massive unverified operation.
+
+If a third-party integration requires credentials, implement the real integration and provide an environment-variable configuration. Document how to obtain credentials. Do not fabricate credentials or silently substitute mock functionality.
+
+Use mocks only in explicitly identified development and testing environments.
+
+Maintain a clear distinction between implemented, tested, and production-configured features.
+
+⸻
+
+33. FIRST ACTION
+
+Start by inspecting the current working directory.
+
+If it is empty, initialize the complete Guidly repository.
+
+Then:
+
+1. Create the root project structure.
+2. Prepare the architecture diagrams.
+3. Define the database schema.
+4. Initialize the React application.
+5. Initialize the Spring Boot application.
+6. Configure PostgreSQL, Redis and Kafka.
+7. Create Docker Compose.
+8. Create the initial README.
+9. Run the applications.
+10. Verify that the frontend and backend start successfully.
+
+Do not stop after generating architecture diagrams or documentation.
+
+Proceed to actually creating the project.
+
+Work incrementally, test every phase, and keep the project runnable.
+
+You are the lead engineer responsible for delivering Guidly as a complete, secure, maintainable and scalable commercial product.
