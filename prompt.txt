@@ -1,1 +1,27 @@
+Object Storage and Video Infrastructure
 
+Use Cloudflare R2 as the default object storage provider instead of AWS S3 to optimize infrastructure costs.
+
+Use Cloudflare Stream or Bunny Stream for course video hosting, transcoding and delivery.
+
+Requirements:
+
+1. Implement a provider-independent FileStorageService interface.
+2. Implement CloudflareR2StorageService using the S3-compatible API and AWS SDK for Java.
+3. Keep storage credentials in environment variables or AWS Secrets Manager.
+4. Generate presigned URLs for secure file access.
+5. Keep storage buckets private.
+6. Implement upload validation, file size restrictions and MIME type validation.
+7. Use multipart uploads for large files.
+8. Store object keys and metadata in PostgreSQL, not the actual file contents.
+9. Implement a separate VideoStorageService abstraction.
+10. Integrate video upload and playback through the selected video provider.
+11. Implement secure, time-limited video playback access.
+12. Ensure students can access only content belonging to their enrolled programs.
+13. Make storage provider selection configurable.
+14. Include retry handling, logging and error handling.
+15. Document the migration strategy between R2 and S3.
+
+Do not proxy large video files through the Spring Boot application. Use direct-to-storage uploads through short-lived presigned upload URLs where supported.
+
+Design the system so that storage providers can be changed without modifying course management, enrollment or other business modules.
